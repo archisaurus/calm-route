@@ -134,7 +134,7 @@ dialog h2{margin:0}
 .peak .days{display:flex;gap:4px;flex-wrap:wrap}
 .peak .days label{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--field);font-size:13px;font-weight:700;cursor:pointer}
 .peak .days input{position:absolute;opacity:0;pointer-events:none}
-.peak .days label:has(input:checked){background:var(--deep);color:#fff}
+.peak .days label:has(input:checked){background:var(--calm);color:#fff}
 .peak .times{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .check{display:flex;gap:10px;align-items:center;min-height:44px}
 .check input{width:20px;height:20px;accent-color:var(--calm)}
