@@ -47,9 +47,9 @@
   // ---------- map ----------
   const map = L.map('map', { zoomControl: false, attributionControl: true }).setView([39.5, -98.35], 4);
   L.control.zoom({ position: 'bottomleft' }).addTo(map);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-    maxZoom: 19, subdomains: 'abcd',
-    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>'
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(map);
   const routeLayer = L.layerGroup().addTo(map);
   const markLayer = L.layerGroup().addTo(map);
@@ -305,14 +305,14 @@
         <dt>Turns</dt><dd>${s.turns}</dd>
         <dt>Left turns</dt><dd>${s.lefts}</dd>
         <dt>Risky lefts</dt><dd>${s.leftBusy + s.uturns}</dd>
-        <dt>Merges</dt><dd>${s.merges}</dd>
+        <dt>On-ramps</dt><dd>${s.merges}</dd>
         <dt>Lights</dt><dd>${s.hasEdgeData ? s.signals : '?'}</dd>
         <dt>Highway</dt><dd>${fmtKm(s.highwayKm)}</dd></dl></div>`;
     };
     $('compare').innerHTML = card(sel, 'calm', sel === R.calm ? 'Calm route' : esc(sel.label)) +
       (fast === sel ? `<div class="card"><h3>Fastest route</h3><p>Same as this one. The quickest way is also the calmest we found.</p></div>` : card(fast, '', 'Fastest'));
 
-    $('why').innerHTML = E.explain(sel, fast).map(t => `<li>${esc(t)}</li>`).join('') +
+    $('why').innerHTML = E.explain(sel, fast, fmtKm).map(t => `<li>${esc(t)}</li>`).join('') +
       (lastPeak ? `<li>Peak-hour times assume busy roads run slower (${esc(lastPeak.label || 'peak')}).</li>` : '') +
       (sel.stats.hasEdgeData ? '' : '<li>Light and road details were unavailable for this route, so lefts are estimated.</li>');
 
@@ -330,7 +330,7 @@
       const s = r.stats;
       return `<button type="button" class="opt ${r === sel ? 'on' : ''} ${r.withinCap ? '' : 'over'}" data-id="${esc(r.id)}">
         <b>${esc(r === fast ? r.label + ' · fastest' : r.label)}</b><span class="t">${fmtMin(r.minutes)} min</span>
-        <span>${s.turns} turns · ${s.lefts} lefts (${s.leftBusy} risky) · ${s.merges} merges</span><span>calm ${E.calmScore(r.stress.total, r.minutes)}</span>
+        <span>${s.turns} turns · ${s.lefts} lefts (${s.leftBusy} risky) · ${s.merges} on-ramps</span><span>calm ${E.calmScore(r.stress.total, r.minutes)}</span>
         ${r.withinCap ? '' : '<span>Over your extra-time limit</span><span></span>'}</button>`;
     }).join('');
 

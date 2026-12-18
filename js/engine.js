@@ -302,7 +302,8 @@
   }
 
   // Plain-language reasons the calm route beats the fastest.
-  function explain(calm, fastest) {
+  function explain(calm, fastest, fmtKm) {
+    fmtKm = fmtKm || function (km) { return km.toFixed(1) + ' km'; };
     if (calm === fastest) return ['The fastest route is already the calmest one we found.'];
     var a = calm.stats, b = fastest.stats, out = [];
     var dMin = Math.round(calm.minutes - fastest.minutes);
@@ -317,8 +318,8 @@
     diff('highway on-ramp', 'highway on-ramps', a.merges, b.merges);
     diff('highway interchange', 'highway interchanges', a.interchanges, b.interchanges);
     diff('traffic light', 'traffic lights', a.signals, b.signals);
-    var hw = Math.round(b.highwayKm - a.highwayKm);
-    if (hw >= 1) out.push(hw + ' km less highway driving.');
+    var hw = b.highwayKm - a.highwayKm;
+    if (hw >= 1) out.push(fmtKm(hw) + ' less highway driving.');
     return out;
   }
 
